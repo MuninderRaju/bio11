@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Biology Methodology - Part 11</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #fce4ec; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #c2185b, #e91e63); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #f8bbd0; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f48fb1; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #c2185b; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #fce4ec; border-color: #c2185b; }
+        #submit-btn { width: 100%; padding: 15px; background: #c2185b; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #c2185b; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #c2185b; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Biology Pedagogy: Part 11</h1>
+        <p>Nature of Science, Aims & Bloom's Taxonomy (Bilingual)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #c2185b; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Pedagogy Part 1 Completed!</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Quiz</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. According to Bloom's Taxonomy, 'Analysis' belongs to which domain? | బ్లూమ్స్ వర్గీకరణ ప్రకారం 'విశ్లేషణ' ఏ రంగానికి చెందినది?", options: ["Affective Domain", "Cognitive Domain | జ్ఞానాత్మక రంగం", "Psychomotor Domain", "Social Domain"], correct: 1 },
+        { q: "2. The 'Learning by Doing' principle is best implemented in: | 'చేస్తూ నేర్చుకోవడం' అనే సూత్రం దేనిలో ఉత్తమంగా అమలు అవుతుంది?", options: ["Lecture Method", "Laboratory Method | ప్రయోగశాల పద్ధతి", "Textbook Method", "Storytelling"], correct: 1 },
+        { q: "3. Science is a body of knowledge and a process of: | సైన్స్ అనేది జ్ఞానం మాత్రమే కాదు, అది ఒక:", options: ["Memory", "Inquiry | అన్వేషణ/విచారణ", "Imagination", "Reading"], correct: 1 },
+        { q: "4. The most specific and measurable teaching goals are: | అత్యంత నిర్దిష్టమైన మరియు కొలవదగిన బోధనా లక్ష్యాలు ఏవి?", options: ["Aims | ఉద్దేశ్యాలు", "Instructional Objectives | బోధనా లక్ష్యాలు", "Academic Standards | విద్యా ప్రమాణాలు", "Values"], correct: 1 },
+        { q: "5. A student draws a neat diagram of the human heart. This belongs to which domain? | విద్యార్థి మానవ హృదయం యొక్క చక్కని పటాన్ని గీశాడు. ఇది ఏ రంగానికి చెందుతుంది?", options: ["Cognitive", "Affective", "Psychomotor | మానసిక చలనాత్మక రంగం", "Intuitive"], correct: 2 },
+        { q: "6. 'Science should be taught as a way of thinking.' Who emphasized this? | 'సైన్స్‌ను ఒక ఆలోచనా విధానంగా బోధించాలి' అని నొక్కి చెప్పినది ఎవరు?", options: ["NCF-2005", "Kothari Commission | కొఠారి కమిషన్", "Aristotle", "Darwin"], correct: 1 },
+        { q: "7. Which value is developed when a student appreciates the beauty of a flower? | ఒక విద్యార్థి పుష్పం యొక్క అందాన్ని ఆస్వాదించినప్పుడు ఏ విలువ అభివృద్ధి చెందుతుంది?", options: ["Utilitarian Value", "Aesthetic Value | సౌందర్యాత్మక విలువ", "Economic Value", "Social Value"], correct: 1 },
+        { q: "8. Instructional objectives should be written in terms of: | బోధనా లక్ష్యాలను వేటి రూపంలో వ్రాయాలి?", options: ["Teacher's behavior", "Student's observable behavior | విద్యార్థి ప్రవర్తనా మార్పుల రూపంలో", "Syllabus coverage", "School rules"], correct: 1 },
+        { q: "9. The first step in the Scientific Method is: | శాస్త్రీయ పద్ధతిలో మొదటి సోపానం ఏది?", options: ["Hypothesis", "Observation | పరిశీలన", "Experiment", "Generalization"], correct: 1 },
+        { q: "10. 'Synthesis' in Bloom's Taxonomy means: | బ్లూమ్స్ వర్గీకరణలో 'సంశ్లేషణ' అనగా:", options: ["Breaking down information", "Combining parts to form a whole | అంశాలను కలిపి కొత్తదిగా రూపొందించడం", "Recalling facts", "Identifying errors"], correct: 1 },
+        { q: "11. Values concerned with character building are: | శీల నిర్మాణానికి సంబంధించిన విలువలు ఏవి?", options: ["Intellectual Values", "Moral Values | నైతిక విలువలు", "Practical Values", "Vocational Values"], correct: 1 },
+        { q: "12. In which method is the student active while the teacher acts as a facilitator? | ఏ పద్ధతిలో విద్యార్థి చురుకుగా ఉంటాడు మరియు ఉపాధ్యాయుడు మార్గదర్శిగా ఉంటాడు?", options: ["Heuristic Method | అన్వేషణ పద్ధతి", "Lecture Method", "Historical Method", "Demonstration Method"], correct: 0 },
+        { q: "13. The domain related to 'Attitudes and Interests' is: | 'వైఖరులు మరియు అభిరుచులకు' సంబంధించిన రంగం ఏది?", options: ["Cognitive", "Affective | భావావేశ రంగం", "Psychomotor", "None"], correct: 1 },
+        { q: "14. Evaluation that is done at the end of a course is: | కోర్సు చివరలో చేసే మూల్యాంకనం ఏది?", options: ["Formative", "Diagnostic", "Summative | సంగ్రహణాత్మక మూల్యాంకనం", "Continuous"], correct: 2 },
+        { q: "15. 'Micro-teaching' is used for: | 'మైక్రో టీచింగ్' దేని కోసం ఉపయోగిస్తారు?", options: ["Teaching small children", "Developing teaching skills | బోధనా నైపుణ్యాల అభివృద్ధి కోసం", "Finishing syllabus", "Large classrooms"], correct: 1 },
+        { q: "16. A plan for a particular lesson for one period is: | ఒక పీరియడ్ కోసం ఒక పాఠానికి సంబంధించిన ప్రణాళిక:", options: ["Unit Plan", "Annual Plan", "Lesson/Period Plan | పీరియడ్ ప్రణాళిక", "Activity Plan"], correct: 2 },
+        { q: "17. Scientific attitude includes: | శాస్త్రీయ దృక్పథం దేనిని కలిగి ఉంటుంది?", options: ["Blind belief", "Open-mindedness | విశాల హృదయం/విముక్త మనస్తత్వం", "Superstitions", "Personal bias"], correct: 1 },
+        { q: "18. Which teaching aid provides the most direct experience? | ఏ బోధనోపకరణం అత్యంత ప్రత్యక్ష అనుభవాన్ని ఇస్తుంది?", options: ["Textbook", "Film strip", "Field Trip / Real specimen | క్షేత్ర పర్యటన / అసలైన నమూనా", "Chart"], correct: 2 },
+        { q: "19. The process of testing a hypothesis is called: | పరికల్పనను పరీక్షించే ప్రక్రియను ఏమంటారు?", options: ["Evaluation", "Experimentation | ప్రయోగం", "Generalization", "Inquiry"], correct: 1 },
+        { q: "20. The word 'Science' is derived from the Latin word 'Scientia', which means: | 'సైన్స్' అనే పదం 'Scientia' అనే లాటిన్ పదం నుండి వచ్చింది, దాని అర్థం:", options: ["To do", "To know | తెలుసుకోవడం", "To see", "To think"], correct: 1 },
+        { q: "21. Objectives that describe what the student will be able to do are: | విద్యార్థి ఏమి చేయగలడో వివరించే లక్ష్యాలను ఏమంటారు?", options: ["Specifications | స్పష్టీకరణలు", "Aims", "Syllabus", "Curriculum"], correct: 0 },
+        { q: "22. Who gave the taxonomy of Psychomotor domain? | మానసిక చలనాత్మక రంగ వర్గీకరణను ఇచ్చింది ఎవరు?", options: ["Benjamin Bloom", "Krathwohl", "Simpson / Dave | సింప్సన్ / దేవ్", "Anderson"], correct: 2 },
+        { q: "23. 'Recalling the definition of Cell' belongs to which objective? | 'కణం యొక్క నిర్వచనాన్ని గుర్తుకు తెచ్చుకోవడం' ఏ లక్ష్యానికి చెందుతుంది?", options: ["Understanding", "Knowledge | జ్ఞానం", "Application", "Skill"], correct: 1 },
+        { q: "24. The most important quality of a good Science Teacher is: | ఒక మంచి సైన్స్ ఉపాధ్యాయుని యొక్క అత్యంత ముఖ్యమైన లక్షణం:", options: ["Wealth", "Mastery over subject | సబ్జెక్టుపై పట్టు", "Good clothes", "High voice"], correct: 1 },
+        { q: "25. Inductive logic moves from: | ఆగమన తర్కం (Inductive logic) ఎలా సాగుతుంది?", options: ["General to Specific", "Specific to General | ప్రత్యేకాంశాల నుండి సాధారణీకరణకు", "Abstract to Concrete", "None"], correct: 1 },
+        { q: "26. Which objective focuses on 'Using knowledge in new situations'? | 'జ్ఞానాన్ని కొత్త సందర్భాల్లో ఉపయోగించడం' ఏ లక్ష్యంపై దృష్టి పెడుతుంది?", options: ["Knowledge", "Understanding", "Application | అన్వయం", "Interest"], correct: 2 },
+        { q: "27. Planning teaching for the entire academic year is: | విద్యా సంవత్సరం మొత్తానికి చేసే బోధనా ప్రణాళిక:", options: ["Unit Plan", "Annual Plan | వార్షిక ప్రణాళిక", "Lesson Plan", "Weekly Plan"], correct: 1 },
+        { q: "28. 'Curiosity' is a trait of: | 'కుతూహలం' అనేది దేని లక్షణం?", options: ["Scientific Temper | శాస్త్రీయ దృక్పథం", "Lazy person", "Ignorance", "None"], correct: 0 },
+        { q: "29. The highest level in Cognitive domain (Bloom's Revised) is: | బ్లూమ్స్ సవరించిన జ్ఞానాత్మక రంగంలో అత్యున్నత స్థాయి ఏది?", options: ["Understanding", "Applying", "Creating | సృజించడం", "Evaluating"], correct: 2 },
+        { q: "30. Why is Science called an 'Integrated Subject' at school level? | పాఠశాల స్థాయిలో సైన్స్‌ను 'ఏకీకృత సబ్జెక్ట్' అని ఎందుకు అంటారు?", options: ["It is hard", "It combines Physics, Chemistry & Biology | భౌతిక, రసాయన, జీవశాస్త్రాల కలయిక", "It has only one book", "None"], correct: 1 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30 / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
